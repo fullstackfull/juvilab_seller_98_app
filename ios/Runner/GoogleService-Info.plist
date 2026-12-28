@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>336857163711-6ingjmfold1j35170cnbt0ve998ievq2.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.336857163711-6ingjmfold1j35170cnbt0ve998ievq2</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>336857163711-31gmumbhes3qu1gqdf456pqq9k0jnmo4.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyBhBLRnXxjMAc1XHmW5CDEWoSISrL-Uits</string>
+	<key>GCM_SENDER_ID</key>
+	<string>336857163711</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.juvelab.seller</string>
+	<key>PROJECT_ID</key>
+	<string>juvelab-329af</string>
+	<key>STORAGE_BUCKET</key>
+	<string>juvelab-329af.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:336857163711:ios:cde28d69f09fdfbcbfe30a</string>
+</dict>
+</plist>

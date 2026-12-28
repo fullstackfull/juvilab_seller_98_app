@@ -1,0 +1,92 @@
+{
+  "project_info": {
+    "project_number": "336857163711",
+    "project_id": "juvelab-329af",
+    "storage_bucket": "juvelab-329af.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:336857163711:android:4dbcae0d3e28e4a8bfe30a",
+        "android_client_info": {
+          "package_name": "com.juvelab.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "336857163711-31gmumbhes3qu1gqdf456pqq9k0jnmo4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.juvelab.app",
+            "certificate_hash": "5f43b3b4b6c8b987cf25b421f60847c0c1072376"
+          }
+        },
+        {
+          "client_id": "336857163711-k2cl2edga9qh6ksmrlcu10deh9o89eqn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAAnzi_OHPlAs6VQVOnq7-qeaUbl2Es44k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "336857163711-k2cl2edga9qh6ksmrlcu10deh9o89eqn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "336857163711-83knfg89b5075dsk70h4f3qpa696tos7.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.juvelab.app",
+                "app_store_id": "6796474815"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:336857163711:android:efdc9c22d68ff954bfe30a",
+        "android_client_info": {
+          "package_name": "com.juvelab.seller"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "336857163711-k2cl2edga9qh6ksmrlcu10deh9o89eqn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAAnzi_OHPlAs6VQVOnq7-qeaUbl2Es44k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "336857163711-k2cl2edga9qh6ksmrlcu10deh9o89eqn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "336857163711-83knfg89b5075dsk70h4f3qpa696tos7.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.juvelab.app",
+                "app_store_id": "6796474815"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
