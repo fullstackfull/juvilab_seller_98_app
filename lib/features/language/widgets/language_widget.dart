@@ -22,8 +22,10 @@ class LanguageWidget extends StatelessWidget {
 
   /// The first thing said in a language stands in that language, whichever one the app speaks.
   static const Map<String, String> _greetings = <String, String>{
-    'ar': 'أهلًا',
+    'fr': 'Bonjour',
+    'it': 'Ciao',
     'en': 'Hello',
+    'ar': 'أهلًا',
   };
 
   void _choose() {
@@ -72,12 +74,18 @@ class LanguageWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
                   const SizedBox(height: 26),
-                  Text(_greetings[languageModel.languageCode] ?? '',
-                      textDirection: languageModel.languageCode == 'ar'
-                          ? TextDirection.rtl
-                          : TextDirection.ltr,
-                      style: AuraType.words(
-                          36, FontWeight.w800, palette.text)),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(_greetings[languageModel.languageCode] ?? '',
+                          textDirection: languageModel.languageCode == 'ar'
+                              ? TextDirection.rtl
+                              : TextDirection.ltr,
+                          style: AuraType.words(
+                              36, FontWeight.w800, palette.text)),
+                    ),
+                  ),
                   const SizedBox(height: 4),
                   Text(languageModel.languageName!,
                       style: AuraType.words(

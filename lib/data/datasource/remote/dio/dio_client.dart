@@ -6,6 +6,7 @@ import 'package:syriacosmeticsmanger/data/datasource/local/seller_session_token.
 import 'package:syriacosmeticsmanger/data/datasource/remote/dio/logging_interceptor.dart';
 import 'package:syriacosmeticsmanger/data/datasource/remote/dio/storefront_interceptor.dart';
 import 'package:syriacosmeticsmanger/features/storefront/seller_market_choice.dart';
+import 'package:syriacosmeticsmanger/localization/spoken_language.dart';
 import 'package:syriacosmeticsmanger/utill/app_constants.dart';
 
 class DioClient {
@@ -47,7 +48,7 @@ class DioClient {
       }) : _marketChoice = SellerMarketChoice(sharedPreferences, enabled: storefrontsEnabled) {
     final String? stored = sessionToken == null ? sharedPreferences.getString(AppConstants.token) : sessionToken!.value;
     token = stored == null || stored.isEmpty ? null : stored;
-    _language = sharedPreferences.getString(AppConstants.languageCode) ?? 'en';
+    _language = SpokenLanguage.of(sharedPreferences).languageCode!;
     dio = dioC ?? Dio();
     dio!
       ..options.baseUrl = baseUrl

@@ -109,7 +109,7 @@ the shop has there. Inside a `AuraStageWidget` the same call gives the colours o
 | `AuraType.axis` | 12, 500 | a number on the axis of a chart, the smallest there is |
 | `AuraType.figure(size)` | thin | a number that stands alone |
 
-* Arabic and English are each written in the shop's own family, figures in `AuraFigures` (its Latin letters drawn between 200 and 700, all digits equally wide). Digits are 0 to 9 in both languages.
+* French, Italian, English and Arabic are each written in the shop's own family, figures in `AuraFigures` (its Latin letters drawn between 200 and 700, all digits equally wide). Digits are 0 to 9 in every language.
 * Figures are thin and large, words heavy and small. Currency and fraction are set smaller by the part that writes the figure, not by the page.
 * No word below 12.5 (12 only for the numbers on the axis of a chart), none written in capitals. Facts are not joined into "A · B · C": each has its line, or room between it and the next.
 * Pages from before this look read their sizes from `Dimensions`; its two smallest are 13 and 12.5 now.
@@ -365,7 +365,7 @@ The same kit, with less light and more figures. What is different in `lib/featur
 2. Every amount is written by `PriceConverter` or by the server. Amounts of two currencies are never added; each has its line. In this code "amount" means money; a number of things is a quantity or a count.
 3. A list says what it is sorted by. A list and its total come from the same answer.
 4. Nothing is said by colour alone, by a swipe alone, or by a finger on a chart alone.
-5. Every picture was looked at: day and night, Arabic and English, 360 and 390 wide, empty, waiting, refused, and with reduced motion.
+5. Every picture was looked at: day and night, French, Italian, English and Arabic, 360 and 390 wide, empty, waiting, refused, and with reduced motion.
 6. Every function that was there is still there: `test/no_feature_is_lost_test.dart` counts them, and asks for a true reason in `tool/feature_inventory.dart` when one has moved.
 7. Every screen, sheet and dialog has its row in `docs/design-register/`: `dart run tool/design_register.dart build` after a new one, `composed "<key>" "<what it is now>"` once it was judged by eye. `test/every_screen_is_in_the_design_register_test.dart` keeps the number that still waits, and it only goes down.
 
@@ -375,7 +375,7 @@ The same kit, with less light and more figures. What is different in `lib/featur
 # Every part of the kit, both lights and both languages, without a server:
 PICTURES=build/kit flutter test tool/draw_the_kit_test.dart
 
-# Pages of the app against a server that holds test data (LOOK light|dark, LANGUAGE ar|en):
+# Pages of the app against a server that holds test data (LOOK light|dark, LANGUAGE fr|it|en|ar):
 LOOK=dark LANGUAGE=ar WIDTH=360 TALL=740 ONLY=home,orders PICTURES=build/pictures \
   SELLER_EMAIL=... SELLER_PASSWORD=... flutter test --dart-define=GCC_STOREFRONTS_ENABLED=true \
   --dart-define=SHOP_ADDRESS=http://127.0.0.1:8420 tool/draw_the_app_test.dart

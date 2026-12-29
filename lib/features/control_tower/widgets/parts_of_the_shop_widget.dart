@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_haptics.dart';
 import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_niche_widget.dart';
 import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_section_widget.dart';
+import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_spoken.dart';
 import 'package:syriacosmeticsmanger/features/control_tower/domain/models/control_tower_models.dart';
 import 'package:syriacosmeticsmanger/localization/language_constrants.dart';
 import 'package:syriacosmeticsmanger/theme/aura_look.dart';
@@ -52,8 +53,12 @@ class PartsOfTheShopWidget extends StatelessWidget {
     return Semantics(
       button: isOpen,
       selected: chosen == part.domain,
-      label: '$name، '
-          '${isOpen ? '${getTranslated('open_issues', context)} ${part.open}' : getTranslated('nothing_open', context)}',
+      label: auraSpoken(<String?>[
+        name,
+        isOpen
+            ? '${getTranslated('open_issues', context)} ${part.open}'
+            : getTranslated('nothing_open', context),
+      ]),
       excludeSemantics: true,
       child: InkWell(
         borderRadius: BorderRadius.circular(40),

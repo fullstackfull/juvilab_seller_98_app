@@ -18,6 +18,7 @@ import 'package:syriacosmeticsmanger/features/platform_admin/domain/services/pla
 import 'package:syriacosmeticsmanger/features/platform_admin/domain/services/platform_admin_service_interface.dart';
 import 'package:syriacosmeticsmanger/features/platform_admin/domain/services/platform_admin_theme_service.dart';
 import 'package:syriacosmeticsmanger/features/platform_admin/platform_admin_config.dart';
+import 'package:syriacosmeticsmanger/localization/spoken_language.dart';
 import 'package:syriacosmeticsmanger/utill/app_constants.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -50,8 +51,7 @@ void registerPlatformAdminDependencies(
     () => PlatformAdminApiClient(
       baseUrl: AppConstants.baseUrl,
       languageCode: () =>
-          locator<SharedPreferences>().getString(AppConstants.languageCode) ??
-          'en',
+          SpokenLanguage.of(locator<SharedPreferences>()).languageCode!,
     ),
   );
   locator.registerLazySingleton<PlatformAdminRepository>(

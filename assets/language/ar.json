@@ -3922,5 +3922,7 @@
   "open_the_page": "افتح الصفحة",
   "document_is_locked": "هذا الملف محمي بكلمة مرور",
   "document_password_is_wrong": "كلمة المرور غير صحيحة",
-  "open_the_document": "افتح الملف"
+  "open_the_document": "افتح الملف",
+  "french": "الفرنسية",
+  "italian": "الإيطالية"
 }

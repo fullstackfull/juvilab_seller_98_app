@@ -7,6 +7,7 @@ import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_count_widget.d
 import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_group_widget.dart';
 import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_receipt_widget.dart';
 import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_split_bar_widget.dart';
+import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_spoken.dart';
 import 'package:syriacosmeticsmanger/features/finance_control/controllers/finance_control_controller.dart';
 import 'package:syriacosmeticsmanger/features/finance_control/domain/models/finance_control_models.dart';
 import 'package:syriacosmeticsmanger/features/finance_control/widgets/price_tag_widget.dart';
@@ -171,7 +172,7 @@ class _Shares extends StatelessWidget {
       // gap.
       foot: Text(
           '${getTranslated('not_included', context)}: '
-          '${result.excludes.map((String part) => getTranslated('excludes_$part', context) ?? part).join('، ')}',
+          '${auraSpoken(result.excludes.map((String part) => getTranslated('excludes_$part', context) ?? part))}',
           style: AuraType.note.copyWith(color: palette.mutedText)),
     );
   }

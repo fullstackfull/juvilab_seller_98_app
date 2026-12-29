@@ -32,6 +32,7 @@ import 'package:syriacosmeticsmanger/features/auth/controllers/auth_controller.d
 import 'package:syriacosmeticsmanger/features/profile/controllers/profile_controller.dart';
 import 'package:syriacosmeticsmanger/common/basewidgets/custom_snackbar_widget.dart';
 import 'package:syriacosmeticsmanger/utill/app_constants.dart';
+import 'package:syriacosmeticsmanger/helper/date_converter.dart';
 
 class ShopController extends ChangeNotifier with TellsWhatWasNotRead {
   final ShopServiceInterface shopServiceInterface;
@@ -46,8 +47,7 @@ class ShopController extends ChangeNotifier with TellsWhatWasNotRead {
   String ? _vacationDurationType = 'one_day';
   String ? get vacationDurationType => _vacationDurationType;
 
-  final DateFormat _dateFormat = DateFormat('d MMM yy, h:mm a');
-  DateFormat get dateFormat => _dateFormat;
+  DateFormat get dateFormat => DateConverter.shortMoment;
 
   DateTime? _startDateTime;
   DateTime? get startDateTime => _startDateTime;

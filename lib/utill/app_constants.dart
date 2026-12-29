@@ -452,17 +452,28 @@ class AppConstants {
   /// Arabic first: this build serves a Syrian store. Bangla/Hindi/Spanish came
   /// from the upstream template and their language files were removed, so
   /// listing them here would offer a language the app cannot load.
+  /// The languages of the shop in its own order. The first is spoken to whoever has chosen none and whose telephone speaks none of them.
   static List<LanguageModel> languages = [
     LanguageModel(
-        imageUrl: Images.arabic,
-        languageName: 'العربية',
-        countryCode: 'SY',
-        languageCode: 'ar'),
+        imageUrl: Images.french,
+        languageName: 'Français',
+        countryCode: 'FR',
+        languageCode: 'fr'),
+    LanguageModel(
+        imageUrl: Images.italian,
+        languageName: 'Italiano',
+        countryCode: 'IT',
+        languageCode: 'it'),
     LanguageModel(
         imageUrl: Images.unitedKingdom,
         languageName: 'English',
         countryCode: 'US',
         languageCode: 'en'),
+    LanguageModel(
+        imageUrl: Images.arabic,
+        languageName: 'العربية',
+        countryCode: 'SY',
+        languageCode: 'ar'),
   ];
 
   static const double maxSizeOfASingleFile = 10;

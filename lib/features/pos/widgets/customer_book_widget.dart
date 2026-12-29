@@ -3,6 +3,7 @@ import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_figure_text.da
 import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_haptics.dart';
 import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_name_text.dart';
 import 'package:syriacosmeticsmanger/localization/language_constrants.dart';
+import 'package:syriacosmeticsmanger/helper/without_accents.dart';
 import 'package:syriacosmeticsmanger/theme/aura_look.dart';
 
 /// Names in the order of their letters on the ruled page of an address book: each letter stands once in the margin, beside
@@ -23,7 +24,11 @@ class CustomerBookWidget<T> extends StatelessWidget {
   static const double _margin = 44;
 
   String _letterOf(T customer) =>
-      nameOf(customer).characters.firstOrNull?.toUpperCase() ?? '';
+      withoutAccents(nameOf(customer)).characters.firstOrNull?.toUpperCase() ??
+      '';
+
+  String _asSorted(T customer) =>
+      withoutAccents(nameOf(customer)).toLowerCase();
 
   List<T> _inOrder(BuildContext context) {
     final bool isArabic = Localizations.localeOf(context).languageCode == 'ar';
@@ -33,7 +38,7 @@ class CustomerBookWidget<T> extends StatelessWidget {
     return customers.toList()
       ..sort((T one, T other) => page(one) != page(other)
           ? page(one) - page(other)
-          : nameOf(one).toLowerCase().compareTo(nameOf(other).toLowerCase()));
+          : _asSorted(one).compareTo(_asSorted(other)));
   }
 
   @override

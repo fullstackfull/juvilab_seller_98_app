@@ -121,6 +121,7 @@ import 'package:syriacosmeticsmanger/features/shop/screens/shop_screen.dart';
 import 'package:syriacosmeticsmanger/features/statement/screens/statement_screen.dart';
 import 'package:syriacosmeticsmanger/features/wallet/screens/wallet_screen.dart';
 import 'package:syriacosmeticsmanger/localization/language_constrants.dart';
+import 'package:syriacosmeticsmanger/localization/models/language_model.dart';
 import 'package:syriacosmeticsmanger/main.dart' as app;
 import 'package:syriacosmeticsmanger/utill/app_constants.dart';
 
@@ -319,7 +320,9 @@ void main() {
     addTearDown(() => binding.setSurfaceSize(null));
     HttpOverrides.global = OnlyThisMachine();
     await beAPhone(binding);
-    final bool isEnglish = _asked['LANGUAGE'] == 'en';
+    final LanguageModel language = AppConstants.languages.firstWhere(
+        (LanguageModel one) => one.languageCode == (_asked['LANGUAGE'] ?? 'ar'));
+    final bool isLtr = language.languageCode != 'ar';
     if (_asked['STILL'] == '1') {
       tester.platformDispatcher.accessibilityFeaturesTestValue =
           const FakeAccessibilityFeatures(disableAnimations: true);
@@ -333,8 +336,8 @@ void main() {
     // ignore: invalid_use_of_visible_for_testing_member
     SharedPreferences.setMockInitialValues(<String, Object>{
       AppConstants.theme: _asked['LOOK'] == 'dark',
-      AppConstants.languageCode: isEnglish ? 'en' : 'ar',
-      AppConstants.countryCode: isEnglish ? 'US' : 'SY',
+      AppConstants.languageCode: language.languageCode!,
+      AppConstants.countryCode: language.countryCode!,
     });
     // ignore: invalid_use_of_visible_for_testing_member
     FlutterSecureStorage.setMockInitialValues(<String, String>{});
@@ -379,7 +382,12 @@ void main() {
             body: const InfoFieldVIewWidget(isShopInfo: true)));
     await tester.tap(
         find.byKey(const ValueKey<String>('login')).evaluate().isEmpty
-            ? find.text(isEnglish ? 'Sign in' : 'تسجيل الدخول').last
+            ? find.text(switch (language.languageCode) {
+                'fr' => 'Se connecter',
+                'it' => 'Accedi',
+                'en' => 'Sign in',
+                _ => 'تسجيل الدخول',
+              }).last
             : find.byKey(const ValueKey<String>('login')));
     await painter.waitFor(find.byType(DashboardScreen));
     await painter.wait(6000);
@@ -420,7 +428,7 @@ void main() {
       }
       final double along = (tab.$1 + .5) / 5;
       await tester.tapAt(Offset(
-          bar.left + bar.width * (isEnglish ? along : 1 - along),
+          bar.left + bar.width * (isLtr ? along : 1 - along),
           bar.center.dy));
       await painter.wait(3500);
       if (tab.$2 == 'pos') {

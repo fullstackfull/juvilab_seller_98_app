@@ -3922,5 +3922,7 @@
   "open_the_page": "Ouvrir la page",
   "document_is_locked": "Ce document est protégé par un mot de passe",
   "document_password_is_wrong": "Ce mot de passe n’est pas correct",
-  "open_the_document": "Ouvrir le document"
+  "open_the_document": "Ouvrir le document",
+  "french": "Français",
+  "italian": "Italien"
 }

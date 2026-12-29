@@ -15,6 +15,7 @@ import 'package:syriacosmeticsmanger/helper/api_checker.dart';
 import 'package:syriacosmeticsmanger/helper/plain_number.dart';
 import 'package:syriacosmeticsmanger/helper/tells_what_was_not_read.dart';
 import 'package:syriacosmeticsmanger/localization/language_constrants.dart';
+import 'package:syriacosmeticsmanger/helper/date_converter.dart';
 
 class ClearanceSaleController extends ChangeNotifier with TellsWhatWasNotRead {
   final ClearanceSaleServiceInterface chatServiceInterface;
@@ -77,8 +78,7 @@ class ClearanceSaleController extends ChangeNotifier with TellsWhatWasNotRead {
   bool _isConfigLoading = false;
   bool get isConfigLoading => _isConfigLoading;
 
-  final DateFormat _dateFormat = DateFormat('d MMM yy, h:mm a');
-  DateFormat get dateFormat => _dateFormat;
+  DateFormat get dateFormat => DateConverter.shortMoment;
 
   final TextEditingController discountController = TextEditingController();
 

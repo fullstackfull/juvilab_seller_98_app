@@ -10,6 +10,8 @@ abstract final class WrittenLanguages {
 
   static String name(BuildContext context, String locale) =>
       switch (locale.toLowerCase()) {
+        'fr' => getTranslated('french', context)!,
+        'it' => getTranslated('italian', context)!,
         'en' => getTranslated('english', context)!,
         'ar' || 'sa' || 'ae' || 'sy' => getTranslated('arabic', context)!,
         _ => locale.toUpperCase(),

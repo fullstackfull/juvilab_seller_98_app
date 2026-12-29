@@ -6,10 +6,16 @@ import 'package:syriacosmeticsmanger/localization/controllers/localization_contr
 import 'package:syriacosmeticsmanger/localization/language_constrants.dart';
 import 'package:syriacosmeticsmanger/theme/aura_look.dart';
 
-/// Two doors beside each other, each greeting in its own script: the page changes its language and its side the moment one is
+/// The doors of the languages, two beside each other, each greeting in its own script: the page changes its language and its side the moment one is
 /// chosen.
 class ChooseLanguageScreen extends StatelessWidget {
   const ChooseLanguageScreen({super.key});
+
+  static Iterable<List<int>> _pairs(int count) sync* {
+    for (int at = 0; at < count; at += 2) {
+      yield <int>[at, if (at + 1 < count) at + 1];
+    }
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -27,15 +33,18 @@ class ChooseLanguageScreen extends StatelessWidget {
                   const SizedBox(height: 24),
                   // The doors keep their places when the side of the page changes, so what was touched stays under the finger.
                   Directionality(
-                    textDirection: TextDirection.rtl,
-                    child: Row(spacing: 14, children: <Widget>[
-                      for (int at = 0; at < kept.languages.length; at++)
-                        Expanded(
-                          child: LanguageWidget(
-                              languageModel: kept.languages[at],
-                              localizationController: kept,
-                              index: at),
-                        ),
+                    textDirection: TextDirection.ltr,
+                    child: Column(spacing: 14, children: <Widget>[
+                      for (final List<int> pair in _pairs(kept.languages.length))
+                        Row(spacing: 14, children: <Widget>[
+                          for (final int at in pair)
+                            Expanded(
+                              child: LanguageWidget(
+                                  languageModel: kept.languages[at],
+                                  localizationController: kept,
+                                  index: at),
+                            ),
+                        ]),
                     ]),
                   ),
                 ]),

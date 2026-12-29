@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_niche_widget.dart';
+import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_spoken.dart';
 import 'package:syriacosmeticsmanger/localization/language_constrants.dart';
 import 'package:syriacosmeticsmanger/theme/aura_light.dart';
 import 'package:syriacosmeticsmanger/theme/aura_look.dart';
@@ -27,8 +28,10 @@ class PersonInTheShopWidget extends StatelessWidget {
     final String called = name.trim().split(RegExp(r'\s+')).first;
 
     return Semantics(
-      label: '$name، '
-          '${getTranslated(isIn ? 'signed_in' : 'not_signed_in', context)}',
+      label: auraSpoken(<String?>[
+        name,
+        getTranslated(isIn ? 'signed_in' : 'not_signed_in', context),
+      ]),
       excludeSemantics: true,
       child: SizedBox(
         width: width,
