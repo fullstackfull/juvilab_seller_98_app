@@ -23,12 +23,13 @@ import 'package:syriacosmeticsmanger/localization/language_constrants.dart';
 import 'package:syriacosmeticsmanger/notification/models/notification_body.dart';
 import 'package:syriacosmeticsmanger/notification/my_notification.dart';
 import 'package:syriacosmeticsmanger/notification/notification_screens.dart';
+import 'package:syriacosmeticsmanger/theme/aura_identity.dart';
 import 'package:syriacosmeticsmanger/theme/aura_light.dart';
 import 'package:syriacosmeticsmanger/theme/aura_look.dart';
 import 'package:syriacosmeticsmanger/theme/aura_motion.dart';
 import 'package:syriacosmeticsmanger/theme/aura_theme.dart';
 
-/// The first moment of the app: the shop by night with its logo, which takes over from the phone's own launch screen
+/// The first moment of the app: the ground of its opening with its logo, which takes over from the phone's own launch screen
 /// (`tool/generate_launch_assets.py`) in the middle of the page. Under it a light runs round a ring until the shop answers and its door
 /// opens; if nobody answers its candle is out, and the page says what to do.
 class SplashScreen extends StatefulWidget {
@@ -146,13 +147,16 @@ class SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light,
+        value: AuraIdentity.isLaunchDark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
         child: Theme(
-          data: auraTheme(Brightness.dark,
+          data: auraTheme(
+              AuraIdentity.isLaunchDark ? Brightness.dark : Brightness.light,
               languageCode: AuraType.languageCode),
           child: Scaffold(
             body: Stack(fit: StackFit.expand, children: <Widget>[
-              const _NightOfTheHouse(),
+              const _GroundOfTheOpening(),
               SafeArea(
                 top: _answer == _Answer.missing,
                 bottom: _answer == _Answer.missing,
@@ -210,9 +214,9 @@ class _ArrivingLogo extends StatelessWidget {
   static const double _circle = 180;
 
   static final StandingMark _before =
-      AuraLogoWidget.fittedInACircle(_circle, onDark: true);
+      AuraLogoWidget.fittedInACircle(_circle, onDark: AuraIdentity.isLaunchDark);
   static final StandingMark _mark = AuraLogoWidget.fitted(
-      height: _room.height, width: _room.width, onDark: true);
+      height: _room.height, width: _room.width, onDark: AuraIdentity.isLaunchDark);
 
   @override
   Widget build(BuildContext context) => AuraMotion.isReducedByDevice(context)
@@ -227,7 +231,7 @@ class _ArrivingLogo extends StatelessWidget {
   static final Widget _logo = Hero(
       tag: 'logo',
       child: AuraLogoWidget(
-          height: _room.height, width: _room.width, onDark: true));
+          height: _room.height, width: _room.width, onDark: AuraIdentity.isLaunchDark));
 
   /// From what the phone showed to what there is room for here. Where that was the sign alone, the whole logo comes out of it.
   Widget _near(double near) {
@@ -242,7 +246,7 @@ class _ArrivingLogo extends StatelessWidget {
               child: FittedBox(
                   child: AuraLogoWidget(
                       height: _before.size.height,
-                      onDark: true,
+                      onDark: AuraIdentity.isLaunchDark,
                       isSign: true))),
         Opacity(
             opacity: isAnother ? near : 1, child: FittedBox(child: _logo)),
@@ -282,8 +286,8 @@ class _PassingLight extends StatelessWidget {
   }
 }
 
-class _NightOfTheHouse extends StatelessWidget {
-  const _NightOfTheHouse();
+class _GroundOfTheOpening extends StatelessWidget {
+  const _GroundOfTheOpening();
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
@@ -291,7 +295,12 @@ class _NightOfTheHouse extends StatelessWidget {
           gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: AuraLight.day.stage),
+              colors: AuraIdentity.isLaunchDark
+                  ? AuraLight.day.stage
+                  : const <Color>[
+                      AuraIdentity.launchGround,
+                      AuraIdentity.launchGround,
+                    ]),
         ),
         child: DecoratedBox(
           decoration: BoxDecoration(

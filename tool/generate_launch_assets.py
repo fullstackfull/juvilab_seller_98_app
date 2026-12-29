@@ -5,9 +5,9 @@
                 through a circle.
 
 It is the whole logo, or the sign where the guide of the brand wants the whole logo larger than that
-circle. The ground is the middle of the stage by day (AuraLight), and the drawings are read from
-lib/theme/aura_identity.dart, where the app's own opening (SplashScreen) has them from: between the
-three the logo changes neither its colour nor its place. A drawing is drawn at every size; a
+circle. The ground and the drawings are read from lib/theme/aura_identity.dart, where the app's own
+opening (SplashScreen) has them from: between the three the logo changes neither its colour nor its
+place. A drawing is drawn at every size; a
 photograph is made smaller, or a little larger where it is all a brand has.
 """
 
@@ -43,9 +43,9 @@ def read(name: str) -> str:
 
 def opening() -> tuple[str, str]:
     """The ground the app opens on, and which of the two logos stands on it."""
-    day = read('lib/theme/aura_light.dart').split('static const AuraLight day =')[1]
-    stage = re.search(r'stage: <Color>\[(.*?)\]', day, re.S)[1]
-    return re.findall(r'0xFF([0-9A-F]{6})', stage)[1], 'OnDark'
+    says = read('lib/theme/aura_identity.dart')
+    ground = re.search(r'launchGround = Color\(0xFF([0-9A-F]{6})\);', says)[1]
+    return ground, 'OnDark' if 'isLaunchDark = true;' in says else 'OnLight'
 
 
 def logo_on(side: str) -> tuple[str, float, float]:
