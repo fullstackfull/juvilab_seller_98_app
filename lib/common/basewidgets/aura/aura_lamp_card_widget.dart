@@ -74,7 +74,7 @@ class AuraLampCardWidget extends StatelessWidget {
                       if (note != null)
                         Text(note!,
                             style: AuraType.note
-                                .copyWith(color: const Color(0xFF463257))),
+                                .copyWith(color: const Color(0xFF49305c))),
                     ],
                   ),
                 ],

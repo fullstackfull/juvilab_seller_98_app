@@ -45,7 +45,7 @@ class AuraPhotoWidget extends StatelessWidget {
         // By night a white photograph would be the brightest thing in the room.
         position: DecorationPosition.foreground,
         decoration: BoxDecoration(
-            color: isNight ? const Color(0x29180B1E) : Colors.transparent),
+            color: isNight ? const Color(0x29190B23) : Colors.transparent),
         child: ColoredBox(
           color: AuraPalette.of(context).surfaceAlt,
           child: CustomImageWidget(

@@ -18,22 +18,22 @@ void main() {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   AuraNameText('Aura Trading Co.'),
-                  AuraNameText('شركة جوفلاب للتجارة'),
+                  AuraNameText('شركة جوفيلاب للتجارة'),
                 ])),
         language: 'ar');
 
     final Text latin = tester.widget<Text>(find.text('Aura Trading Co.'));
     expect(latin.textDirection, TextDirection.ltr);
     expect(latin.textAlign, TextAlign.right);
-    final Text arabic = tester.widget<Text>(find.text('شركة جوفلاب للتجارة'));
+    final Text arabic = tester.widget<Text>(find.text('شركة جوفيلاب للتجارة'));
     expect(arabic.textDirection, TextDirection.rtl);
   });
 
   testWidgets('an Arabic name stands at the left of an English page',
       (WidgetTester tester) async {
-    await showPart(tester, const AuraNameText('شركة جوفلاب للتجارة'));
+    await showPart(tester, const AuraNameText('شركة جوفيلاب للتجارة'));
 
-    final Text arabic = tester.widget<Text>(find.text('شركة جوفلاب للتجارة'));
+    final Text arabic = tester.widget<Text>(find.text('شركة جوفيلاب للتجارة'));
     expect(arabic.textDirection, TextDirection.rtl);
     expect(arabic.textAlign, TextAlign.left);
   });

@@ -2,18 +2,19 @@
     "what_this_is": "The brand of this shop, written once. The website, the two panels, the letters and the papers are drawn from it by scripts/brand/apply.php; the two apps by the same tool in their own repositories. Change it here and run the tool.",
     "key": "juvilab",
     "name": {
-        "ar": "جوفلاب",
+        "ar": "جوفيلاب",
         "en": "JuveLab",
         "short": "JuveLab"
     },
     "domain": "juvelab.store",
     "colours": {
         "violet": "#662D91",
-        "lilac": "#D9BCF3",
-        "orchid": "#C388D9",
-        "plum": "#6A2A78",
-        "white": "#FFFFFF",
-        "mist": "#F7F8FA"
+        "violet_on_dark": "#D1C0DE",
+        "violet_middle": "#B296C8",
+        "violet_pale": "#F0EAF4",
+        "violet_deep": "#35174B",
+        "violet_ink": "#210E2E",
+        "white": "#FFFFFF"
     },
     "fonts": {
         "ar": {
@@ -68,45 +69,48 @@
         "logo": null,
         "sign": null
     },
+    "launch": {
+        "ground": "#FFFFFF"
+    },
     "roles": {
         "light": {
             "primary": "#662D91",
             "on_primary": "#FFFFFF",
-            "accent": "#C388D9",
-            "on_accent": "#2A1035",
-            "background": "#F7F8FA",
+            "accent": "#B296C8",
+            "on_accent": "#1A0B24",
+            "background": "#F9F7FB",
             "surface": "#FFFFFF",
-            "surface_alt": "#F1E8F8",
-            "text": "#26122E",
-            "muted_text": "#5F5669",
-            "border": "#E0D8E8",
-            "highlight": "#BE8FE8",
+            "surface_alt": "#F0EAF4",
+            "text": "#210E2E",
+            "muted_text": "#645272",
+            "border": "#E0D5E9",
+            "highlight": "#C9B6D8",
             "success": "#1A6650",
             "warning": "#80500A",
             "error": "#A8283A",
             "glass_tint": "#FFFFFF"
         },
         "dark": {
-            "primary": "#D9BCF3",
-            "on_primary": "#2A1035",
-            "accent": "#C388D9",
-            "on_accent": "#240C2E",
-            "background": "#180A1E",
-            "surface": "#2A1335",
-            "surface_alt": "#43214F",
-            "text": "#F8F4FB",
-            "muted_text": "#C9B8D2",
-            "border": "#5E3D6C",
-            "highlight": "#BE8FE8",
+            "primary": "#D1C0DE",
+            "on_primary": "#1A0B24",
+            "accent": "#B296C8",
+            "on_accent": "#160A20",
+            "background": "#110819",
+            "surface": "#200E2D",
+            "surface_alt": "#35174B",
+            "text": "#F7F4FA",
+            "muted_text": "#C2B8CA",
+            "border": "#563272",
+            "highlight": "#C9B6D8",
             "success": "#8ACDBB",
             "warning": "#E8BC72",
             "error": "#FFB3BC",
-            "glass_tint": "#200E28"
+            "glass_tint": "#180B23"
         }
     },
     "charts": {
         "day": [
-            "#7037A5",
+            "#662D91",
             "#0A8EA8",
             "#AC8100",
             "#B74C93",
@@ -114,7 +118,7 @@
             "#B54832"
         ],
         "night": [
-            "#945BCF",
+            "#946CB2",
             "#14A0CA",
             "#BF972F",
             "#CF57B4",
@@ -124,42 +128,50 @@
     },
     "families": {
         "leaf": {
+            "only": "#662D91",
             "row": [
-                "#180A1E",
-                "#34143F",
-                "#522363",
+                "#110819",
+                "#210E2E",
+                "#35174B",
+                "#4C226D",
                 "#662D91",
-                "#A77FC4",
-                "#E2D2EE",
-                "#F8F4FB"
+                "#946CB2",
+                "#B296C8",
+                "#D1C0DE",
+                "#F0EAF4",
+                "#F9F7FB"
             ]
         },
         "sand": {
+            "only": "#662D91",
             "row": [
-                "#32103C",
-                "#6A2A78",
-                "#9C56B4",
-                "#C388D9",
-                "#D9BCF3",
-                "#F3E9FA"
+                "#1A0B24",
+                "#35174B",
+                "#662D91",
+                "#946CB2",
+                "#B296C8",
+                "#D1C0DE",
+                "#F0EAF4"
             ]
         },
         "paper": {
+            "only": "#662D91",
             "row": [
-                "#B9B7C2",
-                "#DCDAE3",
-                "#EDECF2",
-                "#F7F8FA",
+                "#C9B6D8",
+                "#E0D5E9",
+                "#F0EAF4",
+                "#F9F7FB",
                 "#FFFFFF"
             ]
         },
         "bloom": {
+            "only": "#662D91",
             "row": [
-                "#33082F",
-                "#6E1B62",
-                "#A23A8E",
-                "#DE9FD0",
-                "#F7E4F3"
+                "#210E2E",
+                "#4C226D",
+                "#662D91",
+                "#B296C8",
+                "#F0EAF4"
             ]
         },
         "mark": {

@@ -796,7 +796,7 @@ void main() {
       final ManagementShell shell = await openDraft(tester);
       await ManagementShell.press(
           tester, ManagementShell.button('Colours and motion'));
-      await ManagementShell.press(tester, find.text('#C388D9'));
+      await ManagementShell.press(tester, find.text('#B296C8'));
       expect(find.text('Colours of the brand'), findsOneWidget);
       await ManagementShell.press(tester, find.byTooltip('#662D91'));
       await ManagementShell.press(

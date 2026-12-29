@@ -139,7 +139,7 @@ class _MessagePicturesWidgetState extends State<MessagePicturesWidget> {
           if (isFilm && more == 0) const Center(child: _PlayMark()),
           if (more > 0)
             ColoredBox(
-              color: const Color(0xB3331441),
+              color: const Color(0xB3321945),
               child: Center(
                 child: Text('+$more',
                     textDirection: TextDirection.ltr,
@@ -166,7 +166,7 @@ class _PlayMark extends StatelessWidget {
       decoration:
           BoxDecoration(color: palette.accentBright, shape: BoxShape.circle),
       child: const Icon(Icons.play_arrow_rounded,
-          size: 28, color: Color(0xFF331441)),
+          size: 28, color: Color(0xFF321945)),
     );
   }
 }

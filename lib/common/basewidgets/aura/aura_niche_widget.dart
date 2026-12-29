@@ -47,8 +47,8 @@ class AuraNicheWidget extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: isNight
-                ? const <Color>[Color(0x80170A1E), Color(0x993A1C44)]
-                : const <Color>[Color(0xFFEBE4F3), Color(0xFFF7F3FA)],
+                ? const <Color>[Color(0x8013091C), Color(0x99371C4A)]
+                : const <Color>[Color(0xFFEBE5EF), Color(0xFFFBF9FB)],
           ),
         ),
         foregroundDecoration: BoxDecoration(

@@ -26,7 +26,7 @@ class WayOfChargingPicture extends StatelessWidget {
           way: way,
           glass: palette.strongBorder,
           inside: isLit
-              ? const <Color>[Color(0xFFDABCF5), Color(0xFFBA6FD4)]
+              ? const <Color>[Color(0xFFD3C4E0), Color(0xFFA27FBC)]
               : <Color>[palette.mutedText, palette.mutedText],
           wood: isLit ? palette.accent : palette.mutedText,
           card: palette.fill,

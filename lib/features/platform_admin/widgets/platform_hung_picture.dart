@@ -53,7 +53,7 @@ class PlatformHungPicture extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: <Color>[Color(0x0028122E), Color(0xD928122E)],
+                colors: <Color>[Color(0x00251333), Color(0xD9251333)],
               ),
             ),
             child: Column(
@@ -165,8 +165,8 @@ class _PictureLamp extends CustomPainter {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: <Color>[
-                const Color(0xFFF3EAFB).withValues(alpha: .42 * lit),
-                const Color(0x00F3EAFB)
+                const Color(0xFFEFE7F4).withValues(alpha: .42 * lit),
+                const Color(0x00EFE7F4)
               ],
             ).createShader(Offset.zero & size)
             ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7));

@@ -47,7 +47,7 @@ class AuraToastWidget extends StatelessWidget {
           border: Border.all(color: palette.strongBorder),
           boxShadow: const <BoxShadow>[
             BoxShadow(
-                color: Color(0x5C0F0413),
+                color: Color(0x5C0C0511),
                 blurRadius: 34,
                 spreadRadius: -10,
                 offset: Offset(0, 16)),

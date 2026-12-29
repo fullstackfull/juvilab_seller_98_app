@@ -176,16 +176,16 @@ class _ChipPainter extends CustomPainter {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: <Color>[
-              Color(0xFFEAD9F7),
+              Color(0xFFE4DCEC),
               AuraPalette.sand,
-              Color(0xFFAA73BB)
+              Color(0xFF9A7BB1)
             ],
           ).createShader(Offset.zero & size));
 
     final Paint line = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
-      ..color = const Color(0x8C421F4B);
+      ..color = const Color(0x8C3D2052);
     final Rect middle = Rect.fromCenter(
         center: size.center(Offset.zero),
         width: size.width * .36,

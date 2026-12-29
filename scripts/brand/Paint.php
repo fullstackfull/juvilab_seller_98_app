@@ -7,6 +7,8 @@
  * an offer, the red of a loss), how light it is, how strong beside its family, and how far it leans from it. `brand/brand.json` says what each family is made of
  * here: a short row of the brand's own colours, dark to light. What comes out is as light as the drawing asked, so a text that could be read is read as well
  * whatever the brand is; and where a colour of the family's own row stands within a hair of it, it is that colour.
+ *
+ * A brand of one colour names it in its family as `only`: then the family is that colour mixed with white, with black or with a grey, and nothing leans from it.
  */
 final class Paint
 {
@@ -21,11 +23,17 @@ final class Paint
     /** @var array<string, array<string, array{0: float, 1: array{0: float, 1: float, 2: float}}>> family => its own colours: hex => [light, lab] */
     private array $own = [];
 
-    /** @param  array<string, array{row: list<string>, strength?: float}>  $families */
+    /** @var array<string, array{0: int, 1: int, 2: int}> family => the one colour it is mixed of */
+    private array $only = [];
+
+    /** @param  array<string, array{row: list<string>, strength?: float, only?: string}>  $families */
     public function __construct(array $families)
     {
         foreach ($families as $name => $family) {
             $row = [];
+            if (isset($family['only'])) {
+                $this->only[$name] = self::rgb($family['only']);
+            }
             foreach ($family['row'] as $hex) {
                 $rgb = self::rgb($hex);
                 [$l, $a, $b] = self::lab($rgb);
@@ -45,6 +53,9 @@ final class Paint
     public function colour(string $family, float $light, float $strong, float $lean = 0.0): string
     {
         [$row, $strength] = $this->rows[$family] ?? throw new InvalidArgumentException("brand/brand.json has no family [{$family}]");
+        if (isset($this->only[$family])) {
+            return self::hex(self::mixed($this->only[$family], $light, min(1.0, $strong * $strength)));
+        }
         [$a, $b] = self::at($row, $light ** (1 / 3));
         $rgb = self::ofLight($light, hypot($a, $b) * $strong * $strength, atan2($b, $a) + deg2rad($lean));
         $lab = self::lab($rgb);
@@ -83,6 +94,38 @@ final class Paint
         $share = $last[0] < 1 ? max(0.0, (1 - $root) / (1 - $last[0])) : 1.0;
 
         return [$last[1] * $share, $last[2] * $share];
+    }
+
+    /**
+     * One colour brought to a light with white or with black, and then, where the drawing asks for less of it, towards the grey that is as light.
+     *
+     * @param  array{0: int, 1: int, 2: int}  $only
+     * @return array{0: int, 1: int, 2: int}
+     */
+    private static function mixed(array $only, float $light, float $strong): array
+    {
+        $end = $light < self::light($only) ? 0 : 255;
+        $tone = self::untilAsLight($light, fn (float $share): array => array_map(fn (int $value): float => $end === 0 ? $value * $share : $value + (255 - $value) * $share, $only));
+
+        return array_map(fn (float $value): int => (int) round($value), $strong >= 1.0 ? $tone : self::untilAsLight(
+            $light,
+            fn (float $share): array => array_map(fn (float $value): float => $value * $strong + 255 * $share * (1 - $strong), $tone),
+        ));
+    }
+
+    /**
+     * @param  Closure(float): list<float>  $at  a colour that grows lighter from 0 to 1
+     * @return list<float>
+     */
+    private static function untilAsLight(float $light, Closure $at): array
+    {
+        [$low, $high] = [0.0, 1.0];
+        for ($step = 0; $step < 26; $step++) {
+            $middle = ($low + $high) / 2;
+            self::light($at($middle)) < $light ? $low = $middle : $high = $middle;
+        }
+
+        return $at($high);
     }
 
     /**
@@ -138,7 +181,7 @@ final class Paint
         return [0.2104542553 * $x + 0.7936177850 * $y - 0.0040720468 * $z, 1.9779984951 * $x - 2.4285922050 * $y + 0.4505937099 * $z, 0.0259040371 * $x + 0.7827717662 * $y - 0.8086757660 * $z];
     }
 
-    /** @param  array{0: int, 1: int, 2: int}  $rgb */
+    /** @param  array{0: int|float, 1: int|float, 2: int|float}  $rgb */
     public static function light(array $rgb): float
     {
         [$r, $g, $b] = array_map(self::unbent(...), $rgb);
@@ -154,7 +197,7 @@ final class Paint
         return max($x, $y) / min($x, $y);
     }
 
-    private static function unbent(int $value): float
+    private static function unbent(int|float $value): float
     {
         $value /= 255;
 

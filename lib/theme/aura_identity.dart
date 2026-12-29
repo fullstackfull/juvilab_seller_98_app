@@ -7,7 +7,7 @@ typedef BrandDrawing = ({String file, double shape, double least});
 
 /// Who this shop is: its name, its letters, its logo and the ground it opens on.
 abstract final class AuraIdentity {
-  static const String nameInArabic = 'جوفلاب';
+  static const String nameInArabic = 'جوفيلاب';
   static const String nameInEnglish = 'JuveLab';
 
   /// The name on a page in [languageCode].
@@ -44,11 +44,11 @@ abstract final class AuraIdentity {
   );
 
   /// The name in words, where not even the sign has the room it asks for.
-  static const Color inkOnLight = Color(0xFF26122E);
-  static const Color inkOnDark = Color(0xFFF8F4FB);
+  static const Color inkOnLight = Color(0xFF210E2E);
+  static const Color inkOnDark = Color(0xFFF7F4FA);
 
   /// The ground the app opens on, the same on the launch screens of Android and iOS, and
   /// whether the logo for a dark ground stands on it.
-  static const Color launchGround = Color(0xFF662D91);
-  static const bool isLaunchDark = true;
+  static const Color launchGround = Color(0xFFFFFFFF);
+  static const bool isLaunchDark = false;
 }

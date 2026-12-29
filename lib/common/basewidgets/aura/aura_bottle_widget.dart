@@ -144,10 +144,10 @@ class AuraBottlePainter extends CustomPainter {
   static Path _path(String drawing) => _drawn[drawing] ??= auraOutline(drawing);
 
   static const List<Color> _brass = <Color>[
-    Color(0xFF9E67AD),
-    Color(0xFFEAD1FE),
-    Color(0xFFD186EB),
-    Color(0xFF8E569C),
+    Color(0xFF8F6FA7),
+    Color(0xFFE2D7EA),
+    Color(0xFFB499C8),
+    Color(0xFF662D91),
   ];
 
   bool get _isNight => identical(light, AuraLight.night);
@@ -220,7 +220,7 @@ class AuraBottlePainter extends CustomPainter {
           Rect.fromLTWH(0, liquid.top, AuraBottle.box.width, 1.8),
           Paint()
             ..color =
-                (_isNight ? const Color(0xFFF7F5FC) : const Color(0xFFDEBDF4))
+                (_isNight ? const Color(0xFFFBFAFC) : const Color(0xFFD4C4E0))
                     .withValues(alpha: .85))
       ..restore();
   }
