@@ -107,7 +107,7 @@ class AuraPalette {
     accent: Color(0xFFCEBCDC),
     background: Color(0xFF190B23),
     surface: Color(0xFF2F1840),
-    surfaceAlt: Color(0xFF662D91),
+    surfaceAlt: Color(0xFF4C226D),
     surfaceOver: Color(0xFF331A46),
     text: ivory,
     secondText: Color(0xFFD9D2DD),
@@ -134,7 +134,7 @@ class AuraPalette {
     onBadge: Color(0xFF321945),
     heat: <Color>[
       Color(0x0EE2D8EA),
-      Color(0xFF662D91),
+      Color(0xFF4C226D),
       Color(0xFF662D91),
       Color(0xFF9872B5),
       Color(0xFFC8B3D7),
