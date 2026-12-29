@@ -449,7 +449,7 @@ class AppConstants {
   static const String showCookies = 'cookies';
   static const String bluetoothMacAddress = 'bluetooth_mac_address';
 
-  /// Arabic first: this build serves a Syrian store. Bangla/Hindi/Spanish came
+  /// Arabic first: the store writes in Arabic before English. Bangla/Hindi/Spanish came
   /// from the upstream template and their language files were removed, so
   /// listing them here would offer a language the app cannot load.
   /// The languages of the shop in its own order. The first is spoken to whoever has chosen none and whose telephone speaks none of them.
