@@ -356,7 +356,7 @@ class _Film {
             place * _density,
             17 * _density,
             Paint()
-              ..color = const Color(0xCC053522)
+              ..color = const Color(0xCC662D91)
               ..style = PaintingStyle.stroke
               ..strokeWidth = 1.4 * _density);
     }

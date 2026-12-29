@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:syriacosmeticsmanger/theme/aura_identity.dart';
 import 'package:syriacosmeticsmanger/theme/aura_light.dart';
 
 /// The colours of the garden at night, and of the same garden by day.
@@ -25,6 +26,8 @@ class AuraPalette {
     required this.strongBorder,
     required this.fill,
     required this.strongFill,
+    required this.leaf,
+    required this.leafSoft,
     required this.success,
     required this.successMark,
     required this.successLow,
@@ -43,103 +46,107 @@ class AuraPalette {
     required this.series,
   });
 
-  static const Color forest = Color(0xFF053522);
-  static const Color ivory = Color(0xFFF7F4EA);
-  static const Color sand = Color(0xFFC9A77E);
-  static const Color sage = Color(0xFFC7D3C2);
-  static const Color rose = Color(0xFFD9A3AD);
+  static const Color forest = Color(0xFF662D91);
+  static const Color ivory = Color(0xFFF7F8FA);
+  static const Color sand = Color(0xFFC388D9);
+  static const Color sage = Color(0xFFD2CDE0);
+  static const Color rose = Color(0xFFBE8FE8);
 
   static const AuraPalette light = AuraPalette._(
     primary: forest,
     onPrimary: ivory,
-    accent: Color(0xFFA8702F),
-    background: Color(0xFFE6EEE4),
-    surface: Color(0xFFFBFDF9),
-    surfaceAlt: Color(0xFFE2EBDF),
-    surfaceOver: Color(0xFFFDFEFC),
-    text: Color(0xFF06291B),
-    secondText: Color(0xFF2C4A3E),
-    mutedText: Color(0xFF415C50),
-    border: Color(0x1C063522),
-    strongBorder: Color(0x38063522),
-    fill: Color(0x0E063522),
-    strongFill: Color(0x1A063522),
-    success: Color(0xFF0B6348),
-    successMark: Color(0xFF0F7A5A),
-    successLow: Color(0xFF9ED0BB),
-    successSoft: Color(0xFFD9ECDF),
+    accent: Color(0xFFA461BC),
+    background: Color(0xFFF0E9F6),
+    surface: Color(0xFFFDFCFE),
+    surfaceAlt: Color(0xFFECE6F5),
+    surfaceOver: Color(0xFFFEFDFE),
+    text: Color(0xFF33153E),
+    secondText: Color(0xFF543966),
+    mutedText: Color(0xFF624E74),
+    border: Color(0x1C441C51),
+    strongBorder: Color(0x38441C51),
+    fill: Color(0x0E441C51),
+    strongFill: Color(0x1A441C51),
+    leaf: Color(0xFF8657AB),
+    leafSoft: Color(0xFFE3D2ED),
+    success: Color(0xFF19624D),
+    successMark: Color(0xFF257862),
+    successLow: Color(0xFF95D1C1),
+    successSoft: Color(0xFFDDF1EB),
     warning: Color(0xFF764506),
     warningSoft: Color(0xFFF7E6CB),
-    error: Color(0xFF8B2844),
-    errorMark: Color(0xFFB03F5C),
-    errorSoft: Color(0xFFF5E0E4),
-    accentBright: Color(0xFF8F5D20),
-    before: Color(0xFFA28453),
-    rest: Color(0xFF6F8B7A),
-    badge: Color(0xFF87520F),
+    error: Color(0xFF8E1F3D),
+    errorMark: Color(0xFFB33C5A),
+    errorSoft: Color(0xFFF7E0E3),
+    accentBright: Color(0xFF904CA3),
+    before: Color(0xFFAB75B6),
+    rest: Color(0xFF8C809A),
+    badge: Color(0xFF86419A),
     onBadge: Color(0xFFFFFFFF),
     heat: <Color>[
-      Color(0x0D063522),
-      Color(0xFFD3E6DA),
-      Color(0xFFA5CDB8),
-      Color(0xFF5FA98A),
-      Color(0xFF1F7D5C),
-      Color(0xFF074A32),
+      Color(0x0D441C51),
+      Color(0xFFE9DDF1),
+      Color(0xFFCFBDDF),
+      Color(0xFFB18DCB),
+      Color(0xFF865CAB),
+      Color(0xFF5C277A),
     ],
     series: <Color>[
-      Color(0xFF0F7A5A),
-      Color(0xFFBD8436),
-      Color(0xFFB8506A),
-      Color(0xFF2F7DB0),
-      Color(0xFF6E7F1F),
-      Color(0xFF7F5FB0),
+      Color(0xFF7037A5),
+      Color(0xFF0A8EA8),
+      Color(0xFFAC8100),
+      Color(0xFFB74C93),
+      Color(0xFF629B5E),
+      Color(0xFFB54832),
     ],
   );
 
   static const AuraPalette dark = AuraPalette._(
     primary: ivory,
-    onPrimary: Color(0xFF0A2A1E),
-    accent: Color(0xFFDFBD8D),
-    background: Color(0xFF04140D),
-    surface: Color(0xFF0B271C),
-    surfaceAlt: Color(0xFF183F2F),
-    surfaceOver: Color(0xFF0C2B1F),
+    onPrimary: Color(0xFF331441),
+    accent: Color(0xFFD8BCF3),
+    background: Color(0xFF180B1E),
+    surface: Color(0xFF34153F),
+    surfaceAlt: Color(0xFF512264),
+    surfaceOver: Color(0xFF321440),
     text: ivory,
-    secondText: Color(0xFFCBD8CD),
-    mutedText: Color(0xFF9DB4A5),
-    border: Color(0x1FC7DDCF),
-    strongBorder: Color(0x3DC7DDCF),
-    fill: Color(0x12C7E2D2),
-    strongFill: Color(0x24C7E2D2),
-    success: Color(0xFF63DCAF),
-    successMark: Color(0xFF3CC796),
-    successLow: Color(0xFF17684C),
-    successSoft: Color(0xFF11422F),
-    warning: Color(0xFFECD0A6),
-    warningSoft: Color(0xFF3B3A21),
-    error: Color(0xFFF4AEBB),
-    errorMark: Color(0xFFEE9AAB),
-    errorSoft: Color(0xFF43262D),
-    accentBright: Color(0xFFF7E6C9),
-    before: Color(0xFF9A8058),
-    rest: Color(0xFF5F8572),
-    badge: Color(0xFFDFBD8D),
-    onBadge: Color(0xFF0A2A1E),
+    secondText: Color(0xFFE1D2EE),
+    mutedText: Color(0xFFB5AAC1),
+    border: Color(0x1FE1D2ED),
+    strongBorder: Color(0x3DE1D2ED),
+    fill: Color(0x12E2D3EE),
+    strongFill: Color(0x24E2D3EE),
+    leaf: Color(0xFFD19CF7),
+    leafSoft: Color(0xFF532462),
+    success: Color(0xFF61DBBF),
+    successMark: Color(0xFF2AC7A7),
+    successLow: Color(0xFF1A664F),
+    successSoft: Color(0xFF184135),
+    warning: Color(0xFFEFCF9E),
+    warningSoft: Color(0xFF413159),
+    error: Color(0xFFF2AFBC),
+    errorMark: Color(0xFFEE9AAA),
+    errorSoft: Color(0xFF581527),
+    accentBright: Color(0xFFF4E9FB),
+    before: Color(0xFFA174AA),
+    rest: Color(0xFF887699),
+    badge: Color(0xFFD8BCF3),
+    onBadge: Color(0xFF331441),
     heat: <Color>[
-      Color(0x0EC7E2D2),
-      Color(0xFF14432F),
-      Color(0xFF1A6146),
-      Color(0xFF249270),
-      Color(0xFF4FD0A0),
-      Color(0xFFB5F7DC),
+      Color(0x0EE2D3EE),
+      Color(0xFF532464),
+      Color(0xFF6E4097),
+      Color(0xFF9B70B9),
+      Color(0xFFD6A8FA),
+      Color(0xFFF7E3FD),
     ],
     series: <Color>[
-      Color(0xFF2AA981),
-      Color(0xFFC98A35),
-      Color(0xFFB94F74),
-      Color(0xFF4D9BD3),
-      Color(0xFF859A2E),
-      Color(0xFF9C7FD6),
+      Color(0xFF945BCF),
+      Color(0xFF14A0CA),
+      Color(0xFFBF972F),
+      Color(0xFFCF57B4),
+      Color(0xFF47A575),
+      Color(0xFFDB6F35),
     ],
   );
 
@@ -161,7 +168,7 @@ class AuraPalette {
     return contrast(text) >= contrast(onPrimary) ? text : onPrimary;
   }
 
-  /// What is filled or written in the brand's strongest colour: green by day, ivory by night.
+  /// What is filled or written in the brand's strongest colour: its own by day, ivory by night.
   final Color primary;
 
   /// Words and icons on [primary], [success], [warning] and [error].
@@ -196,6 +203,13 @@ class AuraPalette {
   /// A breath of colour on whatever lies behind: the ground of a segment, of a round button.
   final Color fill;
   final Color strongFill;
+
+  /// The living colour of the shop, in which its niches are lit and its own figures are drawn. It says nothing: what went well is
+  /// [success].
+  final Color leaf;
+
+  /// Behind what the shop itself says: its side of a talk, its answer to a review.
+  final Color leafSoft;
 
   final Color success;
   final Color successMark;
@@ -262,21 +276,21 @@ abstract final class AuraShape {
           borderSide: BorderSide(color: color, width: width));
 }
 
-/// The letters of the look: Tajawal for a page in Arabic, Montserrat for one in English, and thin
+/// The letters of the shop: one family for a page in Arabic, one for a page in English, and thin
 /// [figures] for a number that stands alone, in both.
 ///
 /// The shared text styles are read without a context, so the language is told here by the app itself
 /// before it builds a page.
 abstract final class AuraType {
-  static const String arabic = 'Tajawal';
-  static const String latin = 'Montserrat';
+  static const String arabic = AuraIdentity.arabicLetters;
+  static const String latin = AuraIdentity.latinLetters;
 
-  /// Montserrat again, as one file that draws every weight between 200 and 700 and gives every digit
-  /// the same width. It has digits, signs and Latin letters only.
+  /// The letters of an English page again, as one file that draws every weight between 200 and 700 and
+  /// gives every digit the same width. It has digits, signs and Latin letters only.
   static const String figures = 'AuraFigures';
 
-  /// Montserrat has no Arabic letters; a name written in Arabic inside an English page takes them from
-  /// Tajawal.
+  /// The letters of an English page have no Arabic ones; a name written in Arabic inside it takes them
+  /// from the family of an Arabic page.
   static const List<String> fallback = <String>[arabic];
 
   static String _languageCode = 'ar';
