@@ -12,29 +12,27 @@
                     "pages": [
                         "Home",
                         "Skin care",
-                        "Make-up",
+                        "Sun care",
                         "Hair care",
-                        "Fragrance",
-                        "Personal care",
-                        "Wellness",
-                        "Brand directory",
-                        "Brand of the month",
+                        "Body care",
+                        "Sensitive skin",
+                        "Evening care",
+                        "Care for men",
+                        "The JuveLab range",
                         "Collections",
                         "The season’s picks",
                         "Gifts",
                         "Offers",
                         "Skin care guide",
-                        "Fragrance guide",
-                        "Make-up brush guide",
+                        "Skin type guide",
+                        "Sun care guide",
                         "Our story",
                         "Help"
                     ],
-                    "sections": 119,
+                    "sections": 115,
                     "left_out": [
                         "Skin care",
                         "Hair care",
-                        "Make-up",
-                        "Fragrance",
                         "Personal care"
                     ]
                 },
@@ -51,7 +49,7 @@
                         "Our story",
                         "Help"
                     ],
-                    "sections": 33,
+                    "sections": 31,
                     "left_out": [
                         "Skin care",
                         "Hair care",
@@ -71,7 +69,7 @@
                         "Our story",
                         "Help"
                     ],
-                    "sections": 21,
+                    "sections": 19,
                     "left_out": [
                         "Skin care"
                     ]
@@ -88,10 +86,10 @@
                         "Our story",
                         "Help"
                     ],
-                    "sections": 27,
+                    "sections": 25,
                     "left_out": [
                         "Skin care",
-                        "Fragrance"
+                        "Personal care"
                     ]
                 },
                 {
@@ -107,10 +105,9 @@
                         "Our story",
                         "Help"
                     ],
-                    "sections": 32,
+                    "sections": 30,
                     "left_out": [
-                        "Skin care",
-                        "Fragrance"
+                        "Skin care"
                     ]
                 },
                 {
@@ -125,9 +122,9 @@
                         "Our story",
                         "Help"
                     ],
-                    "sections": 29,
+                    "sections": 27,
                     "left_out": [
-                        "Fragrance"
+                        "Skin care"
                     ]
                 },
                 {
@@ -140,7 +137,7 @@
                         "Offers",
                         "Help"
                     ],
-                    "sections": 22,
+                    "sections": 21,
                     "left_out": [
                         "Skin care",
                         "Hair care"
