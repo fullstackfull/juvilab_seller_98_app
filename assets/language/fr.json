@@ -3926,5 +3926,6 @@
   "document_password_is_wrong": "Ce mot de passe n’est pas correct",
   "open_the_document": "Ouvrir le document",
   "french": "Français",
-  "italian": "Italien"
+  "italian": "Italien",
+  "present_password": "Votre mot de passe actuel"
 }
