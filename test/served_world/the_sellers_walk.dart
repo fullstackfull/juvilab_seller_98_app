@@ -14,6 +14,7 @@ import 'package:syriacosmeticsmanger/features/pos/widgets/pos_product_card_widge
 import 'package:syriacosmeticsmanger/features/product/widgets/cookies_widget.dart';
 import 'package:syriacosmeticsmanger/features/storefront/widgets/market_selector_tile.dart';
 import 'package:syriacosmeticsmanger/main.dart' as app;
+import 'package:syriacosmeticsmanger/utill/app_constants.dart';
 
 import 'a_seller.dart';
 
@@ -36,7 +37,7 @@ Future<void> walkFromTheSignInToTheOtherMarket(WidgetTester tester) async {
   await seller.tap(find.descendant(
       of: find.byType(CookiesWidget), matching: find.byType(InkWell)));
   await seller.wait(1000);
-  _isReadFromTheRight(tester);
+  _isReadInTheShopsLanguage(tester);
 
   await seller.tap(find.text(seller.words('pos')));
   await seller.see(_onTheTill(_riyadhProduct));
@@ -100,9 +101,20 @@ int _productsInTheCart() =>
 Finder _onTheTill(String product) => find.descendant(
     of: find.byType(POSProductWidget), matching: _named(product));
 
-void _isReadFromTheRight(WidgetTester tester) => expect(
-    Directionality.of(tester.element(find.byType(Scaffold).last)),
-    TextDirection.rtl);
+/// The shop speaks the language of the phone, or the first of its own where it does not know that one, and every page is read from the side
+/// that language is written from.
+void _isReadInTheShopsLanguage(WidgetTester tester) {
+  final BuildContext page = tester.element(find.byType(Scaffold).last);
+  final Iterable<String?> ofTheShop =
+      AppConstants.languages.map((language) => language.languageCode);
+  final String ofThePhone = tester.platformDispatcher.locale.languageCode;
+  final String language =
+      ofTheShop.contains(ofThePhone) ? ofThePhone : ofTheShop.first!;
+
+  expect(Localizations.localeOf(page).languageCode, language);
+  expect(Directionality.of(page),
+      language == 'ar' ? TextDirection.rtl : TextDirection.ltr);
+}
 
 /// Starts the app and waits for its first page. `main()` answers before it has started, and takes every error for the crash reports of a phone:
 /// from the first page on they are the test's again, so that one fails the walk.
