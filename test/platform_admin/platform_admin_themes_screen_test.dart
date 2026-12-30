@@ -167,7 +167,7 @@ void main() {
           <String, String>{'market': 'QA'});
       expect(find.text('${AuraIdentity.nameInEnglish} Beauty House'),
           findsOneWidget);
-      expect(find.text('Pages: 18, Sections: 119'), findsOneWidget);
+      expect(find.text('Pages: 18, Sections: 115'), findsOneWidget);
       expect(
           find.byWidgetPredicate((Widget widget) =>
               widget is PlatformPicture &&
@@ -238,7 +238,7 @@ void main() {
       expect(shell.sent('GET /theme-parts').single.uri.queryParameters,
           <String, String>{'market': 'KW', 'page': 'home'});
       expect(find.text('Editorial banner'), findsOneWidget);
-      expect(find.text('Beauty collections'), findsOneWidget);
+      expect(find.text('The JuveLab range'), findsOneWidget);
 
       await ManagementShell.press(
           tester,
