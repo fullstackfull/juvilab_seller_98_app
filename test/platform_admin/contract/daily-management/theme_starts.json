@@ -60,7 +60,7 @@
                 },
                 {
                     "key": "pure_ivory",
-                    "name": "JuveLab Pure Ivory",
+                    "name": "JuveLab Pure",
                     "about": "Quiet light surfaces, wide margins and almost no glass",
                     "picture": "http://localhost/assets/aura/starters/pure_ivory.webp",
                     "pages": [
@@ -76,7 +76,7 @@
                 },
                 {
                     "key": "forest",
-                    "name": "JuveLab Forest",
+                    "name": "JuveLab Evening",
                     "about": "Deep scenes with light type",
                     "picture": "http://localhost/assets/aura/starters/forest.webp",
                     "pages": [
