@@ -32,16 +32,21 @@ void main() {
     test('a telephone in $phone opens the app in $spoken', () async {
       SpokenLanguage.thePhoneSpeaks(Locale(phone));
       final SharedPreferences preferences = await chosen(null);
-      final LocalizationController controller = LocalizationController(
-          sharedPreferences: preferences);
+      final LocalizationController controller =
+          LocalizationController(sharedPreferences: preferences);
 
       expect(controller.locale.languageCode, spoken);
       expect(AppConstants.languages[controller.languageIndex!].languageCode,
           spoken);
       expect(controller.getCurrentLanguage(), spoken);
-      expect(DioClient('https://shop.test', null,
-              loggingInterceptor: LoggingInterceptor(),
-              sharedPreferences: preferences).dio!.options.headers[AppConstants.langKey], spoken);
+      expect(
+          DioClient('https://shop.test', null,
+                  loggingInterceptor: LoggingInterceptor(),
+                  sharedPreferences: preferences)
+              .dio!
+              .options
+              .headers[AppConstants.langKey],
+          spoken);
       // What the telephone speaks is not a choice of the reader.
       expect(preferences.getString(AppConstants.languageCode), isNull);
     });
@@ -49,23 +54,27 @@ void main() {
 
   test('whoever chose a language keeps it', () async {
     SpokenLanguage.thePhoneSpeaks(const Locale('it'));
-    final SharedPreferences preferences =
-        await chosen('ar', country: 'SY');
+    final SharedPreferences preferences = await chosen('ar', country: 'SY');
 
-    expect(LocalizationController(
-          sharedPreferences: preferences).locale, const Locale('ar', 'SY'));
-    expect(DioClient('https://shop.test', null,
-              loggingInterceptor: LoggingInterceptor(),
-              sharedPreferences: preferences).dio!.options.headers[AppConstants.langKey], 'ar');
+    expect(LocalizationController(sharedPreferences: preferences).locale,
+        const Locale('ar', 'SY'));
+    expect(
+        DioClient('https://shop.test', null,
+                loggingInterceptor: LoggingInterceptor(),
+                sharedPreferences: preferences)
+            .dio!
+            .options
+            .headers[AppConstants.langKey],
+        'ar');
   });
 
-  test('a language the shop no longer has gives way to the one of the telephone',
+  test(
+      'a language the shop no longer has gives way to the one of the telephone',
       () async {
     SpokenLanguage.thePhoneSpeaks(const Locale('it'));
-    final SharedPreferences preferences =
-        await chosen('bn', country: 'BD');
+    final SharedPreferences preferences = await chosen('bn', country: 'BD');
 
-    expect(LocalizationController(
-          sharedPreferences: preferences).locale, const Locale('it', 'IT'));
+    expect(LocalizationController(sharedPreferences: preferences).locale,
+        const Locale('it', 'IT'));
   });
 }

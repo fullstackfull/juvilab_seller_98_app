@@ -321,7 +321,8 @@ void main() {
     HttpOverrides.global = OnlyThisMachine();
     await beAPhone(binding);
     final LanguageModel language = AppConstants.languages.firstWhere(
-        (LanguageModel one) => one.languageCode == (_asked['LANGUAGE'] ?? 'ar'));
+        (LanguageModel one) =>
+            one.languageCode == (_asked['LANGUAGE'] ?? 'ar'));
     final bool isLtr = language.languageCode != 'ar';
     if (_asked['STILL'] == '1') {
       tester.platformDispatcher.accessibilityFeaturesTestValue =
@@ -380,14 +381,16 @@ void main() {
         Scaffold(
             appBar: AppBar(),
             body: const InfoFieldVIewWidget(isShopInfo: true)));
-    await tester.tap(
-        find.byKey(const ValueKey<String>('login')).evaluate().isEmpty
-            ? find.text(switch (language.languageCode) {
-                'fr' => 'Se connecter',
-                'it' => 'Accedi',
-                'en' => 'Sign in',
-                _ => 'تسجيل الدخول',
-              }).last
+    await tester
+        .tap(find.byKey(const ValueKey<String>('login')).evaluate().isEmpty
+            ? find
+                .text(switch (language.languageCode) {
+                  'fr' => 'Se connecter',
+                  'it' => 'Accedi',
+                  'en' => 'Sign in',
+                  _ => 'تسجيل الدخول',
+                })
+                .last
             : find.byKey(const ValueKey<String>('login')));
     await painter.waitFor(find.byType(DashboardScreen));
     await painter.wait(6000);
@@ -428,8 +431,7 @@ void main() {
       }
       final double along = (tab.$1 + .5) / 5;
       await tester.tapAt(Offset(
-          bar.left + bar.width * (isLtr ? along : 1 - along),
-          bar.center.dy));
+          bar.left + bar.width * (isLtr ? along : 1 - along), bar.center.dy));
       await painter.wait(3500);
       if (tab.$2 == 'pos') {
         final Finder products = find.byIcon(Icons.add_circle);

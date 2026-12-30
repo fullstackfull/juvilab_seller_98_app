@@ -6,10 +6,10 @@ import 'package:syriacosmeticsmanger/utill/app_constants.dart';
 
 /// The shop speaks French, Italian, English and Arabic, and each of them says everything the others say.
 void main() {
-  Map<String, String> wordsOf(String language) => (json.decode(
-              File('assets/language/$language.json').readAsStringSync())
-          as Map<String, dynamic>)
-      .cast<String, String>();
+  Map<String, String> wordsOf(String language) =>
+      (json.decode(File('assets/language/$language.json').readAsStringSync())
+              as Map<String, dynamic>)
+          .cast<String, String>();
 
   List<String> holesOf(String words) => RegExp(r'\{[^}]*\}|%s|%d')
       .allMatches(words)
@@ -22,7 +22,12 @@ void main() {
   test('the languages stand in the order of the shop', () {
     expect(<String?>[
       for (final language in AppConstants.languages) language.languageCode
-    ], <String>['fr', 'it', 'en', 'ar']);
+    ], <String>[
+      'fr',
+      'it',
+      'en',
+      'ar'
+    ]);
     for (final language in AppConstants.languages) {
       expect(File(language.imageUrl!).existsSync(), isTrue,
           reason: language.languageName);
@@ -30,7 +35,8 @@ void main() {
   });
 
   test('Arabic has a word for every text of the app', () {
-    expect(english.keys.toSet().difference(wordsOf('ar').keys.toSet()), isEmpty);
+    expect(
+        english.keys.toSet().difference(wordsOf('ar').keys.toSet()), isEmpty);
   });
 
   for (final String language in <String>['fr', 'it']) {
@@ -67,8 +73,10 @@ void main() {
         expect(<String>[
           for (final MapEntry<String, String> text in words.entries)
             if (text.value == english[text.key] &&
-                RegExp('[A-Za-z]{2,}').allMatches(
-                        text.value.replaceAll(RegExp(r'\{[^}]*\}'), '')).length >
+                RegExp('[A-Za-z]{2,}')
+                        .allMatches(
+                            text.value.replaceAll(RegExp(r'\{[^}]*\}'), ''))
+                        .length >
                     3)
               '${text.key}: ${text.value}'
         ], isEmpty);
