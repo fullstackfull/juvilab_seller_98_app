@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_figure_text.dart';
 import 'package:syriacosmeticsmanger/features/coupon/domain/models/coupon_model.dart';
+import 'package:syriacosmeticsmanger/helper/amount_in_words.dart';
 import 'package:syriacosmeticsmanger/helper/plain_number.dart';
 import 'package:syriacosmeticsmanger/helper/price_converter.dart';
 import 'package:syriacosmeticsmanger/localization/language_constrants.dart';
@@ -32,7 +33,9 @@ class CouponWorthWidget extends StatelessWidget {
     if (typed != null) {
       return isPercent
           ? '$typed%'
-          : '${PriceConverter.currencyMark(context)} $typed';
+          : AmountInWords.typed(typed!,
+              mark: PriceConverter.currencyMark(context),
+              language: AmountInWords.languageOf(context));
     }
     return isPercent
         ? '${plainNumber(coupon.discount)}%'
