@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:syriacosmeticsmanger/features/auth/controllers/auth_controller.dart';
 import 'package:syriacosmeticsmanger/localization/models/language_model.dart';
 import 'package:syriacosmeticsmanger/core/app_context.dart';
+import 'package:syriacosmeticsmanger/localization/spoken_language.dart';
 import 'package:syriacosmeticsmanger/utill/app_constants.dart';
 
 class LocalizationController extends ChangeNotifier {
@@ -17,7 +18,7 @@ class LocalizationController extends ChangeNotifier {
   }
 
   int? _languageIndex;
-  Locale _locale = Locale(AppConstants.languages[0].languageCode!, AppConstants.languages[0].countryCode);
+  late Locale _locale;
   bool _isLtr = true;
   Locale get locale => _locale;
   bool get isLtr => _isLtr;
@@ -45,8 +46,10 @@ class LocalizationController extends ChangeNotifier {
   }
 
   Future<void> _loadCurrentLanguage() async {
-    _locale = Locale(sharedPreferences!.getString(AppConstants.languageCode) ?? AppConstants.languages[0].languageCode!,
-        sharedPreferences!.getString(AppConstants.countryCode) ?? AppConstants.languages[0].countryCode);
+    final LanguageModel spoken = SpokenLanguage.of(sharedPreferences);
+    final bool isChosen = spoken.languageCode == sharedPreferences!.getString(AppConstants.languageCode);
+    _locale = Locale(spoken.languageCode!,
+        (isChosen ? sharedPreferences!.getString(AppConstants.countryCode) : null) ?? spoken.countryCode);
     for(int index=0; index<AppConstants.languages.length; index++) {
       if(AppConstants.languages[index].languageCode == _locale.languageCode) {
         _languageIndex = index;
@@ -72,7 +75,7 @@ class LocalizationController extends ChangeNotifier {
   /// This used to compare the preference KEY constant ('country_code') against
   /// 'US' — always false — and then return the stored COUNTRY code.
   String getCurrentLanguage() {
-    return sharedPreferences!.getString(AppConstants.languageCode) ?? AppConstants.languages[0].languageCode ?? 'en';
+    return _locale.languageCode;
   }
 
   /// Convenience for call sites that used to hardcode a literal 'en'.

@@ -1,5 +1,6 @@
 import 'package:intl/intl.dart';
 import 'package:syriacosmeticsmanger/localization/language_constrants.dart';
+import 'package:syriacosmeticsmanger/localization/spoken_language.dart';
 import 'package:flutter/material.dart';
 
 class DateConverter {
@@ -25,7 +26,7 @@ class DateConverter {
   }
 
   static String dateTimeStringToDateOnly(String dateTime) {
-    return DateFormat('dd MMM yyyy').format(DateFormat('yyyy-MM-dd HH:mm:ss').parse(dateTime));
+    return DateFormat('d MMM yyyy').format(DateFormat('yyyy-MM-dd HH:mm:ss').parse(dateTime));
   }
 
   static DateTime dateTimeStringToDate(String dateTime) {
@@ -45,15 +46,15 @@ class DateConverter {
   }
 
   static String convertStringTimeToDateChatting(DateTime time) {
-    return DateFormat('EEE \'at\' ${_timeFormatter()}').format(time.toLocal());
+    return DateFormat('EEEE$_andThen${_hour()}').format(time.toLocal());
   }
 
   static String isoStringToLocalDateOnly(String dateTime) {
-    return DateFormat('dd MMM yyyy').format(isoStringToLocalDate(dateTime));
+    return DateFormat('d MMM yyyy').format(isoStringToLocalDate(dateTime));
   }
 
   static String stringToLocalDateOnly(String dateTime) {
-    return DateFormat('dd MMM yyyy').format(DateTime.parse(dateTime));
+    return DateFormat('d MMM yyyy').format(DateTime.parse(dateTime));
   }
 
   static String localDateToIsoString(DateTime dateTime) {
@@ -65,36 +66,44 @@ class DateConverter {
   }
 
   static String convertStringTimeToDate(DateTime time) {
-    return DateFormat('EEE \'at\' ${_timeFormatter()}').format(time.toLocal());
+    return DateFormat('EEEE$_andThen${_hour()}').format(time.toLocal());
   }
 
   static String dateTimeStringToMonthAndTime(String dateTime) {
-    return DateFormat('dd MMM yyyy HH:mm').format(isoStringToLocalDate(dateTime));
+    return DateFormat('d MMM yyyy${_andThen}HH:mm').format(isoStringToLocalDate(dateTime));
   }
 
 
-  static String _timeFormatter() {
-    return 'hh:mm a';
-  }
+  /// What stands between a day and its hour, as the reader's language writes it.
+  static String get _andThen => Intl.getCurrentLocale().startsWith('ar') ? '، ' : ', ';
+
+  /// The hour of [pattern] as the reader's language tells it: France and Italy read a clock of twenty-four hours.
+  static String _hour([String pattern = 'h:mm a']) =>
+      readsTwentyFourHours(Intl.getCurrentLocale().split(RegExp('[_-]')).first) ? 'HH:mm' : pattern;
+
+  static String _timeFormatter() => _hour('hh:mm a');
+
+  /// The day and the hour as short as they can be told, in the language that is spoken now.
+  static DateFormat get shortMoment => DateFormat('d MMM yy$_andThen${_hour()}');
 
   static String localDateToIsoStringAMPMOrder(DateTime dateTime) {
-    return DateFormat('dd MMM yyyy, h:mm a ').format(dateTime.toLocal());
+    return DateFormat('d MMM yyyy$_andThen${_hour()}').format(dateTime.toLocal());
   }
 
 
   static String localDateToIsoStringAMPM(DateTime dateTime) {
-    return DateFormat('d MMM, yyyy').format(dateTime.toLocal());
+    return DateFormat('d MMM yyyy').format(dateTime.toLocal());
   }
 
   static String reviewDate(DateTime dateTime) {
-    return DateFormat('dd MMM, yyyy ${_timeFormatter()}').format(dateTime.toLocal());
+    return DateFormat('d MMM yyyy$_andThen${_hour()}').format(dateTime.toLocal());
   }
 
   static String localDateToIsoStringDate(DateTime dateTime) {
-    return DateFormat('d MMM, yyyy').format(dateTime.toLocal());
+    return DateFormat('d MMM yyyy').format(dateTime.toLocal());
   }
   static String localToIsoString(DateTime dateTime) {
-    return DateFormat('d MMMM, yyyy ').format(dateTime.toLocal());
+    return DateFormat('d MMMM yyyy ').format(dateTime.toLocal());
   }
 
   static int getMonthIndex(String date) {
@@ -110,15 +119,15 @@ class DateConverter {
 
   static String toLocalFormattedDateTime(String dateTime) {
     final localDateTime = DateTime.parse(dateTime).toLocal();
-    return DateFormat('dd MMM, yyyy | h:mm a').format(localDateTime);
+    return DateFormat('dd MMM yyyy | ${_hour()}').format(localDateTime);
   }
 
   static String isoStringToLocalDateAndTime(String dateTime) {
-    return DateFormat('dd-MMM-yyyy hh:mm a').format(isoStringToLocalDate(dateTime));
+    return DateFormat('d MMM yyyy$_andThen${_hour()}').format(isoStringToLocalDate(dateTime));
   }
 
   static String dateStringMonthYear(DateTime ? dateTime) {
-    return DateFormat('d MMM,y').format(dateTime!);
+    return DateFormat('d MMM yyyy').format(dateTime!);
   }
 
   /// Pass [context] to get the label in the active language; without it the
@@ -135,11 +144,7 @@ class DateConverter {
   }
 
   static String formatTimeDateShort(DateTime dateTime) {
-    return DateFormat('hh:mm a dd MMM yy').format(dateTime);
-  }
-
-  static String formatDateWithCommaAnd24Hour(DateTime dateTime) {
-    return DateFormat('dd MMM, yyyy, HH:mm').format(dateTime.toLocal());
+    return DateFormat('d MMM yyyy$_andThen${_hour()}').format(dateTime.toLocal());
   }
 
 

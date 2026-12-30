@@ -1,0 +1,154 @@
+{
+    "status": 200,
+    "body": {
+        "data": {
+            "has_its_own": true,
+            "starters": [
+                {
+                    "key": "beauty_house",
+                    "name": "JuveLab Beauty House",
+                    "about": "A whole beauty shop: its home page, departments and campaigns, with every page of the shop arranged",
+                    "picture": "http://localhost/assets/aura/starters/beauty_house.webp",
+                    "pages": [
+                        "Home",
+                        "Skin care",
+                        "Sun care",
+                        "Hair care",
+                        "Body care",
+                        "Sensitive skin",
+                        "Evening care",
+                        "Care for men",
+                        "The JuveLab range",
+                        "Collections",
+                        "The season’s picks",
+                        "Gifts",
+                        "Offers",
+                        "Skin care guide",
+                        "Skin type guide",
+                        "Sun care guide",
+                        "Our story",
+                        "Help"
+                    ],
+                    "sections": 115,
+                    "left_out": [
+                        "Skin care",
+                        "Hair care",
+                        "Personal care"
+                    ]
+                },
+                {
+                    "key": "signature_glass",
+                    "name": "JuveLab Signature Glass",
+                    "about": "Clear, lit glass over the light and the deep colours of the shop",
+                    "picture": "http://localhost/assets/aura/starters/signature_glass.webp",
+                    "pages": [
+                        "Home",
+                        "Offers",
+                        "Skin care guide",
+                        "Gifts",
+                        "Our story",
+                        "Help"
+                    ],
+                    "sections": 31,
+                    "left_out": [
+                        "Skin care",
+                        "Hair care",
+                        "Make-up",
+                        "Fragrance",
+                        "Personal care"
+                    ]
+                },
+                {
+                    "key": "pure_ivory",
+                    "name": "JuveLab Pure",
+                    "about": "Quiet light surfaces, wide margins and almost no glass",
+                    "picture": "http://localhost/assets/aura/starters/pure_ivory.webp",
+                    "pages": [
+                        "Home",
+                        "Skin care guide",
+                        "Our story",
+                        "Help"
+                    ],
+                    "sections": 19,
+                    "left_out": [
+                        "Skin care"
+                    ]
+                },
+                {
+                    "key": "forest",
+                    "name": "JuveLab Evening",
+                    "about": "Deep scenes with light type",
+                    "picture": "http://localhost/assets/aura/starters/forest.webp",
+                    "pages": [
+                        "Home",
+                        "Offers",
+                        "Gifts",
+                        "Our story",
+                        "Help"
+                    ],
+                    "sections": 25,
+                    "left_out": [
+                        "Skin care",
+                        "Personal care"
+                    ]
+                },
+                {
+                    "key": "soft_beauty",
+                    "name": "JuveLab Soft Beauty",
+                    "about": "Soft tints with rounder shapes",
+                    "picture": "http://localhost/assets/aura/starters/soft_beauty.webp",
+                    "pages": [
+                        "Home",
+                        "Skin care guide",
+                        "Gifts",
+                        "Offers",
+                        "Our story",
+                        "Help"
+                    ],
+                    "sections": 30,
+                    "left_out": [
+                        "Skin care"
+                    ]
+                },
+                {
+                    "key": "celebration",
+                    "name": "JuveLab Celebration",
+                    "about": "A festive light for Ramadan, Eid, national days and shopping seasons",
+                    "picture": "http://localhost/assets/aura/starters/celebration.webp",
+                    "pages": [
+                        "Home",
+                        "Gifts",
+                        "Offers",
+                        "Our story",
+                        "Help"
+                    ],
+                    "sections": 27,
+                    "left_out": [
+                        "Skin care"
+                    ]
+                },
+                {
+                    "key": "classic",
+                    "name": "JuveLab Classic",
+                    "about": "The earlier storefront: white pages, squarer corners and no glass",
+                    "picture": "http://localhost/assets/aura/starters/classic.webp",
+                    "pages": [
+                        "Home",
+                        "Offers",
+                        "Help"
+                    ],
+                    "sections": 21,
+                    "left_out": [
+                        "Skin care",
+                        "Hair care"
+                    ]
+                }
+            ],
+            "themes": []
+        },
+        "meta": {
+            "market": "KW",
+            "generated_at": "2026-11-17T06:00:00Z"
+        }
+    }
+}

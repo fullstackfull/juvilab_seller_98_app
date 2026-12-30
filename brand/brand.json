@@ -1,0 +1,205 @@
+{
+    "what_this_is": "The brand of this shop, written once. The website, the two panels, the letters and the papers are drawn from it by scripts/brand/apply.php; the two apps by the same tool in their own repositories. Change it here and run the tool.",
+    "key": "juvilab",
+    "name": {
+        "ar": "جوفيلاب",
+        "en": "JuveLab",
+        "short": "JuveLab"
+    },
+    "domain": "juvelab.store",
+    "colours": {
+        "violet": "#662D91",
+        "violet_on_dark": "#D1C0DE",
+        "violet_middle": "#B296C8",
+        "violet_pale": "#F0EAF4",
+        "violet_deep": "#35174B",
+        "violet_ink": "#210E2E",
+        "white": "#FFFFFF"
+    },
+    "fonts": {
+        "ar": {
+            "name": "IBM Plex Sans Arabic",
+            "in_arabic": "بلكس العربي",
+            "id": "ibm_plex_sans_arabic",
+            "file": "ibm-plex-sans-arabic",
+            "static": "IBMPlexSansArabic",
+            "stand_in": "100%",
+            "measure": {
+                "size-adjust": "100%",
+                "ascent-override": "72.6%",
+                "descent-override": "27.4%",
+                "line-gap-override": "20%"
+            }
+        },
+        "en": {
+            "name": "IBM Plex Sans",
+            "in_arabic": "بلكس",
+            "id": "ibm_plex_sans",
+            "file": "ibm-plex-sans",
+            "stand_in": "98%"
+        }
+    },
+    "logos": {
+        "on_light": {
+            "file": "logo/on-light.svg",
+            "width": 180.98,
+            "height": 50.9
+        },
+        "on_dark": {
+            "file": "logo/on-dark.svg",
+            "width": 180.98,
+            "height": 50.9
+        },
+        "sign_on_light": {
+            "file": "logo/sign-on-light.svg",
+            "width": 240,
+            "height": 46.4
+        },
+        "sign_on_dark": {
+            "file": "logo/sign-on-dark.svg",
+            "width": 240,
+            "height": 46.4
+        }
+    },
+    "header": {
+        "use": "logo",
+        "height": 54
+    },
+    "least": {
+        "logo": null,
+        "sign": null
+    },
+    "launch": {
+        "ground": "#FFFFFF"
+    },
+    "roles": {
+        "light": {
+            "primary": "#662D91",
+            "on_primary": "#FFFFFF",
+            "accent": "#B296C8",
+            "on_accent": "#1A0B24",
+            "background": "#F9F7FB",
+            "surface": "#FFFFFF",
+            "surface_alt": "#F0EAF4",
+            "text": "#210E2E",
+            "muted_text": "#645272",
+            "border": "#E0D5E9",
+            "highlight": "#C9B6D8",
+            "success": "#1A6650",
+            "warning": "#80500A",
+            "error": "#A8283A",
+            "glass_tint": "#FFFFFF"
+        },
+        "dark": {
+            "primary": "#D1C0DE",
+            "on_primary": "#1A0B24",
+            "accent": "#B296C8",
+            "on_accent": "#160A20",
+            "background": "#110819",
+            "surface": "#200E2D",
+            "surface_alt": "#35174B",
+            "text": "#F7F4FA",
+            "muted_text": "#C2B8CA",
+            "border": "#563272",
+            "highlight": "#C9B6D8",
+            "success": "#8ACDBB",
+            "warning": "#E8BC72",
+            "error": "#FFB3BC",
+            "glass_tint": "#180B23"
+        }
+    },
+    "charts": {
+        "day": [
+            "#662D91",
+            "#0A8EA8",
+            "#AC8100",
+            "#B74C93",
+            "#629B5E",
+            "#B54832"
+        ],
+        "night": [
+            "#946CB2",
+            "#14A0CA",
+            "#BF972F",
+            "#CF57B4",
+            "#47A575",
+            "#DB6F35"
+        ]
+    },
+    "families": {
+        "leaf": {
+            "only": "#662D91",
+            "row": [
+                "#110819",
+                "#210E2E",
+                "#35174B",
+                "#4C226D",
+                "#662D91",
+                "#946CB2",
+                "#B296C8",
+                "#D1C0DE",
+                "#F0EAF4",
+                "#F9F7FB"
+            ]
+        },
+        "sand": {
+            "only": "#662D91",
+            "row": [
+                "#1A0B24",
+                "#35174B",
+                "#662D91",
+                "#946CB2",
+                "#B296C8",
+                "#D1C0DE",
+                "#F0EAF4"
+            ]
+        },
+        "paper": {
+            "only": "#662D91",
+            "row": [
+                "#C9B6D8",
+                "#E0D5E9",
+                "#F0EAF4",
+                "#F9F7FB",
+                "#FFFFFF"
+            ]
+        },
+        "bloom": {
+            "only": "#662D91",
+            "row": [
+                "#210E2E",
+                "#4C226D",
+                "#662D91",
+                "#B296C8",
+                "#F0EAF4"
+            ]
+        },
+        "mark": {
+            "row": [
+                "#0B2A22",
+                "#1A6650",
+                "#33917A",
+                "#8ACDBB",
+                "#DDF1EB"
+            ]
+        },
+        "warn": {
+            "row": [
+                "#2E1C05",
+                "#764506",
+                "#A8702F",
+                "#E0A63F",
+                "#F7E6CB"
+            ]
+        },
+        "loss": {
+            "row": [
+                "#3E0F1C",
+                "#8E1F3C",
+                "#B8405E",
+                "#EE9AAB",
+                "#F7E0E4"
+            ]
+        }
+    }
+}
