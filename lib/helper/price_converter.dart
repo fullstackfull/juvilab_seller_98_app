@@ -200,7 +200,7 @@ class PriceConverter {
 
   static String percentageCalculation(BuildContext context, double? price,
       double? discount, String? discountType) {
-    return '-${(discountType == 'percent' || discountType == 'percentage') ? '${discount == discount?.roundToDouble() ? discount?.toInt() : discount}%' : convertPrice(context, discount)}';
+    return '-${(discountType == 'percent' || discountType == 'percentage') ? AmountInWords.percent('${discount == discount?.roundToDouble() ? discount?.toInt() : discount}', language: AmountInWords.languageOf(context)) : convertPrice(context, discount)}';
   }
 
   static String discountCalculationWithOutSymbol(

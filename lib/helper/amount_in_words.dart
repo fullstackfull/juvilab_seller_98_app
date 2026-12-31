@@ -51,4 +51,8 @@ class AmountInWords {
       besideItsMark(figure(amount, language: language),
           mark: mark, language: language) ??
       (isMarkFirst ? '$mark $amount' : '$amount $mark');
+
+  /// A part of a hundred: "12.5%", "12,5 %" in French, "12,5%" in Italian. [figure] is written as "12.5".
+  static String percent(String figure, {required String? language}) =>
+      '${AmountInWords.figure(figure, language: language)}${language == 'fr' ? '\u00A0' : ''}%';
 }
