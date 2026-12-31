@@ -32,13 +32,15 @@ class CouponWorthWidget extends StatelessWidget {
     final bool isPercent = coupon.discountType == 'percentage';
     if (typed != null) {
       return isPercent
-          ? '$typed%'
+          ? AmountInWords.percent(typed!,
+              language: AmountInWords.languageOf(context))
           : AmountInWords.typed(typed!,
               mark: PriceConverter.currencyMark(context),
               language: AmountInWords.languageOf(context));
     }
     return isPercent
-        ? '${plainNumber(coupon.discount)}%'
+        ? AmountInWords.percent(plainNumber(coupon.discount),
+            language: AmountInWords.languageOf(context))
         : PriceConverter.convertPrice(context, coupon.discount);
   }
 

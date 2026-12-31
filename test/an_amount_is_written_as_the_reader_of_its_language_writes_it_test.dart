@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_count_widget.dart';
 import 'package:syriacosmeticsmanger/common/basewidgets/aura/aura_figure_text.dart';
 import 'package:syriacosmeticsmanger/features/delivery_man/rider_money.dart';
+import 'package:syriacosmeticsmanger/features/platform_admin/widgets/platform_admin_texts.dart';
 import 'package:syriacosmeticsmanger/features/splash/controllers/splash_controller.dart';
 import 'package:syriacosmeticsmanger/features/storefront/market_money.dart';
 import 'package:syriacosmeticsmanger/helper/amount_in_words.dart';
@@ -200,5 +201,26 @@ void main() {
     for (final String figure in _figures.values.expand((it) => it)) {
       expect(AuraFigureText.isFigure('$figure\u00A0€'), isTrue, reason: figure);
     }
+  });
+
+  test('a part of a hundred follows the language', () {
+    expect(AmountInWords.percent('12.5', language: 'fr'), '12,5\u00A0%');
+    expect(AmountInWords.percent('12.5', language: 'it'), '12,5%');
+    expect(AmountInWords.percent('12.5', language: 'en'), '12.5%');
+    expect(AmountInWords.percent('12.5', language: 'ar'), '12.5%');
+  });
+
+  test('the pages of the platform write what the server sent the same way', () {
+    String said(String language) =>
+        PlatformAdminTexts.money('1234567.50', 'EUR', language: language);
+    expect(said('fr'), '1\u00A0234\u00A0567,50\u00A0EUR');
+    expect(said('it'), '1.234.567,50\u00A0EUR');
+    expect(said('en'), 'EUR 1,234,567.50');
+    expect(said('ar'), 'EUR 1,234,567.50');
+    expect(PlatformAdminTexts.money('5', null, language: 'en'), '5');
+    expect(PlatformAdminTexts.codeFirst('1,234.50 EUR', language: 'ar'),
+        'EUR 1,234.50');
+    expect(PlatformAdminTexts.codeFirst('1.234,50\u00A0EUR', language: 'it'),
+        '1.234,50\u00A0EUR');
   });
 }
